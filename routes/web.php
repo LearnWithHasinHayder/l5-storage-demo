@@ -6,6 +6,7 @@ use App\Http\Controllers\PublicStorageController;
 use App\Http\Controllers\PrivateStorageController;
 use App\Http\Controllers\S3StorageController;
 use App\Http\Controllers\R2StorageController;
+use App\Http\Controllers\FileManagerController;
 
 // Home page
 Route::get('/', function () {
@@ -50,7 +51,6 @@ Route::prefix('s3')->group(function () {
     Route::post('/change-visibility', [S3StorageController::class, 'changeVisibility'])->name('s3.change-visibility');
     Route::post('/delete', [S3StorageController::class, 'delete'])->name('s3.delete');
 });
-
 // R2 Storage Routes
 Route::prefix('r2')->group(function () {
     Route::get('/', [R2StorageController::class, 'index'])->name('r2.index');
@@ -59,4 +59,14 @@ Route::prefix('r2')->group(function () {
     Route::post('/permanent-url', [R2StorageController::class, 'permanentUrl'])->name('r2.permanent-url');
     Route::post('/change-visibility', [R2StorageController::class, 'changeVisibility'])->name('r2.change-visibility');
     Route::post('/delete', [R2StorageController::class, 'delete'])->name('r2.delete');
+});
+
+// Simple File Manager Routes - Beginner Friendly
+Route::prefix('filemanager')->group(function () {
+    Route::get('/', [FileManagerController::class, 'index'])->name('filemanager.index');
+    Route::post('/upload', [FileManagerController::class, 'upload'])->name('filemanager.upload');
+    Route::post('/create-folder', [FileManagerController::class, 'createFolder'])->name('filemanager.create-folder');
+    Route::get('/view/{path}', [FileManagerController::class, 'viewFile'])->name('filemanager.view');
+    Route::post('/delete-file', [FileManagerController::class, 'deleteFile'])->name('filemanager.delete-file');
+    Route::post('/delete-folder', [FileManagerController::class, 'deleteFolder'])->name('filemanager.delete-folder');
 });
